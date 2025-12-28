@@ -2,7 +2,7 @@
 import Image from "next/image";
 import { useState } from "react";
 
-// Marriage Images
+
 import mimage1 from "../../../public/marriage1.jpg";
 import mimage2 from "../../../public/marriage2.jpg";
 import mimage3 from "../../../public/marriage3.jpg";
@@ -14,7 +14,7 @@ import mimage8 from "../../../public/marriage8.jpg";
 import mimage9 from "../../../public/marriage9.jpg";
 import mimage10 from "../../../public/marriage10.jpg";
 
-// Birthday
+
 import bimage1 from "../../../public/bdy1.jpg";
 import bimage2 from "../../../public/bdy2.jpg";
 import bimage3 from "../../../public/bdy3.jpg";
