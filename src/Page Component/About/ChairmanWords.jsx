@@ -1,17 +1,26 @@
+"use client";
+
 import Image from "next/image";
 import Pandey from "../../../public/Pandeysir.jpeg";
 import signature from "../../../public/signature.png";
+import { motion } from "framer-motion";
 
 export default function ChairmanWords() {
   return (
-    <section className="py-12 md:py-20 ">
+    <section className="py-12 md:py-20">
       <div className="container mx-auto px-4">
-      
-       
+
         <div className="bg-white rounded-2xl shadow-xl overflow-hidden max-w-6xl mx-auto max-h-[90vh] md:max-h-[80vh]">
           <div className="grid md:grid-cols-2 gap-0 h-full">
-           
-            <div className="relative h-64 md:h-full min-h-[300px] max-h-[40vh] md:max-h-full">
+
+            {/* Image with animation */}
+            <motion.div
+              className="relative h-64 md:h-full min-h-[300px] max-h-[40vh] md:max-h-full"
+              initial={{ opacity: 0, x: -50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1 }}
+            >
               <Image
                 src={Pandey}
                 alt="Aayush Pandey - Chairman"
@@ -19,15 +28,20 @@ export default function ChairmanWords() {
                 className="object-cover"
                 priority
               />
-              
               <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
-            </div>
+            </motion.div>
 
-           
-            <div className="p-6 md:p-8 flex flex-col justify-center overflow-y-auto max-h-[50vh] md:max-h-full">
+            {/* Text content with animation */}
+            <motion.div
+              className="p-6 md:p-8 flex flex-col justify-center overflow-y-auto max-h-[50vh] md:max-h-full"
+              initial={{ opacity: 0, x: 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1 }}
+            >
               <div className="mb-6">
                 <h2 className="text-2xl md:text-3xl font-bold text-gray-900">
-                 Aayush Pandey
+                  Aayush Pandey
                 </h2>
                 <p className="text-lg text-red-600 font-semibold mt-1">
                   Chairman & Founder
@@ -57,7 +71,6 @@ export default function ChairmanWords() {
                 </p>
               </div>
 
-              
               <div className="mt-6 pt-4 border-t border-gray-200">
                 <p className="italic text-gray-600 mb-3">Warm regards,</p>
                 <div className="flex items-center gap-4">
@@ -70,7 +83,8 @@ export default function ChairmanWords() {
                   />
                 </div>
               </div>
-            </div>
+            </motion.div>
+
           </div>
         </div>
       </div>

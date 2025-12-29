@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { Great_Vibes } from "next/font/google";
 import { RxCross2 } from "react-icons/rx";
+import { motion } from "framer-motion";
 import img1 from "../../../public/nature.jpg";
 import img2 from "../../../public/gym.jpg";
 import img3 from "../../../public/culture.jpg";
@@ -48,10 +49,33 @@ export default function ActivitiesHighlight() {
     },
   ];
 
+  // Variants
+  const titleVariants = {
+    hidden: { opacity: 0, scale: 0.8, rotate: -3 },
+    visible: { opacity: 1, scale: 1, rotate: 0, transition: { duration: 1, ease: "easeOut" } },
+  };
+
+  const cardVariants = {
+    hidden: { opacity: 0, rotateY: -15, scale: 0.9 },
+    visible: { opacity: 1, rotateY: 0, scale: 1, transition: { duration: 0.8, ease: "easeOut" } },
+  };
+
+  const modalVariants = {
+    hidden: { opacity: 0, y: 50, scale: 0.9 },
+    visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.5, ease: "easeOut" } },
+  };
+
   return (
     <div className="w-full bg-white min-h-screen flex gap-10 flex-col items-center justify-center py-16">
-    
-      <div className="w-full relative flex flex-col items-center justify-center mb-12">
+
+      {/* Section Title */}
+      <motion.div
+        className="w-full relative flex flex-col items-center justify-center mb-12"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.5 }}
+        variants={titleVariants}
+      >
         <h1
           className={`${greatVibes.className} lg:text-7xl text-5xl absolute text-red-800 -top-6 lg:-top-10 italic`}
         >
@@ -63,14 +87,19 @@ export default function ActivitiesHighlight() {
         >
           Activities Highlights
         </h2>
-      </div>
+      </motion.div>
 
-    
+      {/* Activity Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 w-10/12 mx-auto">
         {activities.map((activity, index) => (
-          <div
+          <motion.div
             key={index}
             className="relative h-[450px] rounded-2xl overflow-hidden group shadow-lg"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            variants={cardVariants}
+            transition={{ delay: index * 0.2 }}
           >
             <Image
               src={activity.image}
@@ -79,31 +108,37 @@ export default function ActivitiesHighlight() {
               className="object-cover transition-transform duration-500 group-hover:scale-105"
             />
 
-           
             <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col gap-4 items-center justify-center text-center text-white px-4">
               <h3 className="text-2xl font-semibold mb-2">{activity.title}</h3>
               <p className="text-sm leading-relaxed">{activity.desc}</p>
               <button
                 onClick={() => setSelectedActivity(activity)}
-              className="w-fit h-fit py-2 px-3 underline underline-offset-4 cursor-pointer"
+                className="w-fit h-fit py-2 px-3 underline underline-offset-4 cursor-pointer"
               >
                 View More
               </button>
             </div>
-          </div>
+          </motion.div>
         ))}
       </div>
 
-    
+      {/* Modal */}
       {selectedActivity && (
         <>
-        
-          <div className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm" />
+          <motion.div
+            className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+          />
 
-        
-          <div className="fixed inset-0 z-50 flex items-center justify-center px-4">
+          <motion.div
+            className="fixed inset-0 z-50 flex items-center justify-center px-4"
+            initial="hidden"
+            animate="visible"
+            variants={modalVariants}
+          >
             <div className="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[85vh] overflow-y-auto p-8 relative">
-            
               <button
                 onClick={() => setSelectedActivity(null)}
                 className="absolute top-4 right-4 cursor-pointer text-gray-500 hover:text-red-600 text-2xl"
@@ -132,7 +167,7 @@ export default function ActivitiesHighlight() {
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
         </>
       )}
     </div>

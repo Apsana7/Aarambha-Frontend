@@ -1,6 +1,7 @@
-"use client"
+"use client";
 import Image from "next/image";
 import { Great_Vibes } from "next/font/google";
+import { motion } from "framer-motion";
 
 const greatVibes = Great_Vibes({
   subsets: ["latin"],
@@ -59,10 +60,26 @@ export default function ExploreRoom() {
     },
   ];
 
+  const cardVariants = {
+    hidden: { opacity: 0, y: 50, scale: 0.95 },
+    visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.8, ease: "easeOut" } }
+  };
+
+  const titleVariants = {
+    hidden: { opacity: 0, y: 40 },
+    visible: { opacity: 1, y: 0, transition: { duration: 1, ease: "easeOut" } }
+  };
+
   return (
     <div className='bg-white h-full flex flex-col justify-center items-center py-22 p-8'>
-
-      <div className="w-full relative flex flex-col items-center justify-center">
+      {/* Section Titles */}
+      <motion.div
+        className="w-full relative flex flex-col items-center justify-center"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.5 }}
+        variants={titleVariants}
+      >
         <h1
           className={`${greatVibes.className} lg:text-7xl text-5xl absolute text-red-800 -top-6 lg:-top-10 italic`}
         >
@@ -71,31 +88,35 @@ export default function ExploreRoom() {
         <h2
           className="text-4xl text-gray-400"
           style={{ fontFamily: "Times New Roman, Times, serif" }}
-
         >
           Hotel Master's Rooms
         </h2>
-      </div>
+      </motion.div>
 
+      {/* Room Cards */}
       <div className='grid lg:p-4 mb-12 sm:grid-cols-3 lg:grid-cols-2 w-11/12 lg:gap-0 gap-10 lg:w-10/12 mx-auto mt-12'>
         {images.map((val, i) => (
-          <div key={i} className='group rounded-xl lg:rounded-none overflow-hidden hover:border-gray-400 transition-all duration-300'>
+          <motion.div
+            key={i}
+            className='group rounded-xl lg:rounded-none overflow-hidden hover:border-gray-400 transition-all duration-300'
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            variants={cardVariants}
+            transition={{ delay: i * 0.2 }}
+          >
             <div className={`grid lg:grid-cols-2 gap-10 lg:gap-0 justify-center bg-gray-100 items-center`}>
               <div className={`flex flex-col ${i < 2 || (i > 3 && i < 6) ? "lg:order-first" : "lg:order-last"} justify-center items-start p-4 gap-3`}>
                 <div className='text-lg font-serif font-bold'>{val.title}</div>
                 <div className='text-gray-500'>{val.description}</div>
                 <div className="flex flex-col items-center justify-between h-full gap-2">
-                   <div className="flex items-center gap-2 font-semibold">
-                    Number of beds:   <span className="text-red-800 text-sm font-medium mt-1">{val.beds}</span>
+                  <div className="flex items-center gap-2 font-semibold">
+                    Number of beds: <span className="text-red-800 text-sm font-medium mt-1">{val.beds}</span>
                   </div>
-                  <div className="flex  items-center justify-center gap-1">
+                  <div className="flex items-center justify-center gap-1">
                     <div className='text-red-800 text-2xl font-medium'>{val.cost}</div>
-
                     <div className="text-red-800 text-sm">{val.time}</div>
                   </div>
-                 
-
-
                 </div>
               </div>
 
@@ -109,7 +130,7 @@ export default function ExploreRoom() {
                 />
               </div>
             </div>
-          </div>
+          </motion.div>
         ))}
       </div>
     </div>
