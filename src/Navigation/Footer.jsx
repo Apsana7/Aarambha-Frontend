@@ -110,7 +110,7 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Footer Bottom */}
+     
       <motion.div
         className="text-center text-gray-500 text-sm mt-10 border-t pt-4 flex items-center justify-center gap-2"
         initial={{ opacity: 0 }}
@@ -118,7 +118,7 @@ export default function Footer() {
         viewport={{ once: true }}
         transition={{ duration: 1, delay: 0.3 }}
       >
-        Copyright ©2025 All rights reserved | This template is made with{" "}
+        Copyright 2025 All rights reserved | This template is made with{" "}
         <IoHeartSharp className="text-red-600 inline-block" /> by Apsana
       </motion.div>
     </motion.div>

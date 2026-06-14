@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Great_Vibes } from "next/font/google";
 import { RxCross2 } from "react-icons/rx";
 import { motion } from "framer-motion";
@@ -16,40 +16,65 @@ const greatVibes = Great_Vibes({
 });
 
 export default function ActivitiesHighlight() {
+  const [activities, setActivities] = useState([]);
   const [selectedActivity, setSelectedActivity] = useState(null);
+  const [loading, setLoading] = useState(true)
 
-  const activities = [
-    {
-      image: img1,
-      title: "Hiking Adventures",
-      desc: "Explore scenic trails and breathtaking mountain views.",
-      details:
-        "Join guided hiking tours suitable for all skill levels. Learn about local flora and fauna while enjoying the serenity of nature. Each hike includes safety equipment, snacks, and expert guidance.",
-    },
-    {
-      image: img2,
-      title: "Spa & Wellness",
-      desc: "Relax and rejuvenate with soothing spa treatments and wellness therapies designed for complete relaxation.",
-      details:
-        "Our spa offers massages, aromatherapy sessions, and wellness therapies to reduce stress and rejuvenate your mind and body. Personal consultations are available to customize your wellness journey.",
-    },
-    {
-      image: img3,
-      title: "Cultural Performances",
-      desc: "Enjoy mesmerizing cultural performances and artistic showcases.",
-      details:
-        "Experience live traditional dances, music, and theater that reflect the rich local culture. Workshops are available to learn the art forms yourself, perfect for families and culture enthusiasts.",
-    },
-    {
-      image: img4,
-      title: "Campfire Nights",
-      desc: "Share stories under the stars by a warm and inviting campfire.",
-      details:
-        "Gather around the campfire in the evening, enjoy storytelling sessions, roasted marshmallows, and live acoustic music. It's a perfect way to unwind and connect with fellow guests.",
-    },
-  ];
+  useEffect(()=>{
+    const getActivitiesData = async() => {
+      try{
+        console.log("fetching data")
+        const res = await fetch("http://localhost:3000/activities");
+        console.log("response:",res);
+        const data = await res.json();
+        setActivities(data);
+        setLoading(false)
+      }catch(error){
+        console.error(error);
+        setLoading(false)
+      }
+    }
+    getActivitiesData()
+  },[])
+
+
+  if (loading) {
+    return <div className="text-center py-20">Loading...</div>;
+  }
+
+  // const activities = [
+  //   {
+  //     image: img1,
+  //     title: "Hiking Adventures",
+  //     desc: "Explore scenic trails and breathtaking mountain views.",
+  //     details:
+  //       "Join guided hiking tours suitable for all skill levels. Learn about local flora and fauna while enjoying the serenity of nature. Each hike includes safety equipment, snacks, and expert guidance.",
+  //   },
+  //   {
+  //     image: img2,
+  //     title: "Spa & Wellness",
+  //     desc: "Relax and rejuvenate with soothing spa treatments and wellness therapies designed for complete relaxation.",
+  //     details:
+  //       "Our spa offers massages, aromatherapy sessions, and wellness therapies to reduce stress and rejuvenate your mind and body. Personal consultations are available to customize your wellness journey.",
+  //   },
+  //   {
+  //     image: img3,
+  //     title: "Cultural Performances",
+  //     desc: "Enjoy mesmerizing cultural performances and artistic showcases.",
+  //     details:
+  //       "Experience live traditional dances, music, and theater that reflect the rich local culture. Workshops are available to learn the art forms yourself, perfect for families and culture enthusiasts.",
+  //   },
+  //   {
+  //     image: img4,
+  //     title: "Campfire Nights",
+  //     desc: "Share stories under the stars by a warm and inviting campfire.",
+  //     details:
+  //       "Gather around the campfire in the evening, enjoy storytelling sessions, roasted marshmallows, and live acoustic music. It's a perfect way to unwind and connect with fellow guests.",
+  //   },
+  // ];
 
   // Variants
+  
   const titleVariants = {
     hidden: { opacity: 0, scale: 0.8, rotate: -3 },
     visible: { opacity: 1, scale: 1, rotate: 0, transition: { duration: 1, ease: "easeOut" } },
@@ -101,12 +126,22 @@ export default function ActivitiesHighlight() {
             variants={cardVariants}
             transition={{ delay: index * 0.2 }}
           >
-            <Image
-              src={activity.image}
+            {/* <Image
+              // src={activity.image}
+              src={activity.imageid?.imageurl}
               alt={activity.title}
               fill
               className="object-cover transition-transform duration-500 group-hover:scale-105"
-            />
+            /> */}
+            <div className="relative w-full h-[450px]">
+  <Image
+    src={activity.imageid?.imageUrl}
+    alt={activity.title}
+    fill
+    sizes="(max-width: 768px) 100vw, 25vw"
+    className="object-cover rounded-2xl"
+  />
+</div>
 
             <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col gap-4 items-center justify-center text-center text-white px-4">
               <h3 className="text-2xl font-semibold mb-2">{activity.title}</h3>
@@ -149,7 +184,8 @@ export default function ActivitiesHighlight() {
               <div className="flex flex-col md:flex-row items-center md:items-start gap-8">
                 <div className="relative w-72 h-72 md:w-96 md:h-96 flex-shrink-0">
                   <Image
-                    src={selectedActivity.image}
+                    // src={selectedActivity.image}
+                    src={selectedActivity.imageid?.imageUrl}
                     alt={selectedActivity.title}
                     fill
                     className="object-cover rounded-xl"
@@ -161,7 +197,7 @@ export default function ActivitiesHighlight() {
                     {selectedActivity.title}
                   </h3>
                   <p className="text-gray-600 mb-4 whitespace-pre-line">
-                    {selectedActivity.desc}
+                    {selectedActivity.description}
                   </p>
                   <p className="text-gray-700">{selectedActivity.details}</p>
                 </div>
